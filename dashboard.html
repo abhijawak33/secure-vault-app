@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div class="sidebar">
+    <h2>Vault</h2>
+    <button onclick="showSection('upload')">Upload</button>
+    <button onclick="showSection('files')">My Files</button>
+    <button onclick="showSection('devices')">Devices</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="content">
+
+    <div id="uploadSection">
+      <input type="file" id="file">
+      <button onclick="upload()">Upload</button>
+    </div>
+
+    <div id="filesSection" style="display:none;">
+      <button onclick="loadFiles()">Refresh</button>
+      <div id="fileList"></div>
+
+      <input id="secAnswer" placeholder="Security Answer">
+      <button onclick="getQuestion()">Show Question</button>
+      <button onclick="verifyAnswer()">Verify Answer</button>
+      <button onclick="realDownload()">Download & Decrypt</button>
+    </div>
+
+    <div id="devicesSection" style="display:none;">
+      <button onclick="loadDevices()">Load</button>
+      <div id="deviceList"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

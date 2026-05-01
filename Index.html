@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authContainer">
+    <div class="auth-wrapper">
+      <div class="auth-container">
+        <div class="glass-card">
+          <h3>🔐 Register</h3>
+          <input type="email" id="rEmail" placeholder="Email address">
+          <input type="password" id="rPass" placeholder="Password">
+          <input type="text" id="question" placeholder="Security Question (e.g., First pet name?)">
+          <input type="text" id="answer" placeholder="Answer">
+          <button id="registerBtn">Create Vault</button>
+        </div>
+        <div class="glass-card">
+          <h3>🔑 Login</h3>
+          <input type="email" id="email" placeholder="Email">
+          <input type="password" id="pass" placeholder="Password">
+          <button id="loginBtn">Unlock Vault</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboardApp" style="display: none;">
+    <div class="dashboard">
+      <div class="sidebar">
+        <h2>⚡ Vault</h2>
+        <button id="navUploadBtn">📤 Upload File</button>
+        <button id="navFilesBtn">📁 My Files</button>
+        <button id="navDevicesBtn">📱 Devices</button>
+        <button id="logoutBtn">🚪 Sign Out</button>
+      </div>
+      <div class="content">
+        <div id="uploadSection" class="section">
+          <div class="upload-area">
+            <div class="upload-icon">📂</div>
+            <h3>Encrypt & Upload</h3>
+            <input type="file" id="fileInput">
+            <button id="uploadActionBtn">🔒 Encrypt & Upload</button>
+            <p class="hint">Your file is encrypted locally before uploading</p>
+          </div>
+        </div>
+
+        <div id="filesSection" class="section" style="display: none;">
+          <div class="toolbar">
+            <span class="section-title">📄 All Files</span>
+            <button id="refreshFilesBtn" class="btn-outline">⟳ Refresh</button>
+          </div>
+          <div id="fileListContainer" class="file-grid"></div>
+          <div class="security-panel">
+            <strong>🔐 Download protected by Security Question</strong>
+            <div class="flex-buttons">
+              <input type="text" id="secAnswerInput" placeholder="Your answer">
+              <button id="showQuestionBtn" class="btn-secondary">Show Q</button>
+              <button id="verifyAnswerBtn" class="btn-primary">Verify</button>
+              <button id="downloadRealBtn" class="btn-success">⬇️ Decrypt & Download</button>
+            </div>
+            <p id="questionDisplay" class="question-hint"></p>
+          </div>
+        </div>
+
+        <div id="devicesSection" class="section" style="display: none;">
+          <div class="toolbar">
+            <span class="section-title">📱 Connected Devices</span>
+            <button id="refreshDevicesBtn" class="btn-outline">⟳ Refresh</button>
+          </div>
+          <div id="deviceListContainer" class="device-grid"></div>
+          <div class="info-note">ℹ️ Device names are detected from browser. Trust your own devices.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
